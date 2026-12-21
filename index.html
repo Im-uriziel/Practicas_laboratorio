@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17191e">
+  <meta name="description" content="Página principal del repositorio del Laboratorio de GitHub. Accede a las prácticas disponibles.">
+  <title>Laboratorio de GitHub | Inicio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #17191e;
+      color: #f4f4f5;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      overflow-x: hidden;
+      background: #17191e;
+      isolation: isolate;
+    }
+
+    /* Fondo facetado: la imagen se oscurece y se desplaza muy lentamente. */
+    .fondo-imagen,
+    .fondo-tonos {
+      position: fixed;
+      inset: -5%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .fondo-imagen {
+      background-image: url("fondo.webp");
+      background-position: center;
+      background-size: cover;
+      filter: grayscale(1) brightness(0.34) contrast(0.92);
+      transform: scale(1.06);
+      animation: movimiento-fondo 95s ease-in-out infinite alternate;
+    }
+
+    .fondo-tonos {
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 45%, transparent 15%, rgba(8, 9, 12, 0.42) 100%),
+        linear-gradient(115deg,
+          rgba(18, 20, 25, 0.56),
+          rgba(57, 59, 66, 0.58),
+          rgba(29, 31, 37, 0.62),
+          rgba(69, 71, 77, 0.48));
+      background-size: 100% 100%, 300% 300%;
+      animation: cambio-tonalidad 38s ease-in-out infinite alternate;
+    }
+
+    main {
+      position: relative;
+    }
+
+    .portada,
+    .practicas {
+      display: flex;
+      min-height: 100svh;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .portada-contenido {
+      width: min(100%, 1050px);
+      animation: aparecer 1.1s ease both;
+    }
+
+    h1 {
+      margin: 0 auto 1.5rem;
+      font-size: clamp(2.7rem, 7.3vw, 6.4rem);
+      font-weight: 750;
+      letter-spacing: -0.065em;
+      line-height: 1.04;
+      text-wrap: balance;
+      text-shadow: 0 5px 35px rgba(0, 0, 0, 0.28);
+    }
+
+    .pregunta {
+      margin: 0;
+      color: rgba(245, 245, 246, 0.78);
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      font-weight: 350;
+      letter-spacing: 0.015em;
+    }
+
+    .indicador-scroll {
+      display: inline-flex;
+      min-width: 44px;
+      min-height: 44px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: clamp(2.25rem, 7vh, 5rem);
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      color: rgba(245, 245, 246, 0.72);
+      font-size: clamp(0.68rem, 1.4vw, 0.78rem);
+      letter-spacing: 0.13em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 220ms ease, background-color 220ms ease;
+    }
+
+    .indicador-scroll:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .flecha {
+      width: clamp(0.85rem, 2vw, 1.05rem);
+      height: clamp(0.85rem, 2vw, 1.05rem);
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      animation: indicar-abajo 2s ease-in-out infinite;
+    }
+
+    .practicas-contenido {
+      width: min(100%, 950px);
+    }
+
+    h2 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 650;
+      letter-spacing: -0.045em;
+    }
+
+    .descripcion {
+      margin: 0 0 3rem;
+      color: rgba(245, 245, 246, 0.7);
+      font-size: 1.05rem;
+    }
+
+    .lista-practicas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .boton-practica {
+      display: flex;
+      min-height: 155px;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      background: rgba(27, 29, 35, 0.62);
+      color: #f7f7f8;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: left;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+      transition:
+        transform 260ms ease,
+        background-color 260ms ease,
+        border-color 260ms ease,
+        box-shadow 260ms ease;
+    }
+
+    .numero-practica {
+      display: grid;
+      width: 3rem;
+      height: 3rem;
+      flex: 0 0 3rem;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.9rem;
+      font-weight: 650;
+      transition: background-color 260ms ease, color 260ms ease;
+    }
+
+    .boton-practica:hover {
+      transform: scale(1.045);
+      border-color: rgba(220, 225, 255, 0.48);
+      background: rgba(91, 101, 125, 0.72);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.28);
+    }
+
+    .boton-practica:hover .numero-practica {
+      background: rgba(255, 255, 255, 0.17);
+      color: #fff;
+    }
+
+    .boton-practica:focus-visible,
+    .indicador-scroll:focus-visible {
+      outline: 3px solid #d5d9ff;
+      outline-offset: 5px;
+    }
+
+    footer {
+      padding: 0 1.5rem 1.5rem;
+      color: rgba(245, 245, 246, 0.45);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    @keyframes movimiento-fondo {
+      from { transform: scale(1.06) translate3d(-0.5%, -0.4%, 0); }
+      to   { transform: scale(1.13) translate3d(0.8%, 0.7%, 0); }
+    }
+
+    @keyframes cambio-tonalidad {
+      from { background-position: center, 0% 50%; }
+      to   { background-position: center, 100% 50%; }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes indicar-abajo {
+      0%, 100% { transform: translateY(0) rotate(45deg); }
+      50% { transform: translateY(7px) rotate(45deg); }
+    }
+
+    @media (max-width: 680px) {
+      .portada,
+      .practicas {
+        padding: 3.5rem 1.2rem;
+      }
+
+      .indicador-scroll {
+        margin-top: clamp(2rem, 6vh, 3.5rem);
+        gap: 0.7rem;
+      }
+
+      .lista-practicas {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .boton-practica {
+        min-height: 125px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="fondo-imagen" aria-hidden="true"></div>
+  <div class="fondo-tonos" aria-hidden="true"></div>
+
+  <main>
+    <section class="portada" id="inicio" aria-labelledby="titulo-principal">
+      <div class="portada-contenido">
+        <h1 id="titulo-principal">Bienvenido al repositorio del Laboratorio de GitHub</h1>
+        <p class="pregunta">¿Qué práctica deseas revisar?</p>
+        <a class="indicador-scroll" href="#practicas" aria-label="Bajar hasta las prácticas">
+          <span>Desliza para ver las prácticas</span>
+          <span class="flecha" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="practicas" id="practicas" aria-labelledby="titulo-practicas">
+      <div class="practicas-contenido">
+        <h2 id="titulo-practicas">Prácticas disponibles</h2>
+        <p class="descripcion">Selecciona una práctica para acceder a su contenido.</p>
+
+        <div class="lista-practicas">
+          <a class="boton-practica"
+             href="https://im-uriziel.github.io/Practicas_laboratorio/practica_13.html">
+            <span class="numero-practica" aria-hidden="true">13</span>
+            <span>Práctica 13 - Laboratorio de Prompts</span>
+          </a>
+
+          <a class="boton-practica"
+             href="https://im-uriziel.github.io/Practicas_laboratorio/practica_14.html">
+            <span class="numero-practica" aria-hidden="true">14</span>
+            <span>Práctica 14 - Tu laboratorio de IA local</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Laboratorio de GitHub</footer>
+</body>
+</html>
